@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: unpopular
+    runtime: docker
+    repo: https://github.com/wailun666/unpopular
+    plan: free
+    # TCP check only: GlassFish needs time to boot and deploy the app
+    envVars:
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "3306"
+      - key: DB_NAME
+        value: ecommerce_db
+      - key: DB_USER
+        sync: false
+      - key: DB_PASS
+        sync: false
