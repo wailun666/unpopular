@@ -11,10 +11,12 @@ echo "==> Starting GlassFish domain1"
 $ASADMIN start-domain
 
 echo "==> Creating JDBC pool from environment"
+# sslMode=REQUIRED encrypts the connection (TiDB Cloud requires TLS) without
+# certificate verification, which needs no truststore setup.
 $ASADMIN --passwordfile "$PWFILE" create-jdbc-connection-pool \
   --datasourceclassname com.mysql.cj.jdbc.MysqlDataSource \
   --restype javax.sql.DataSource \
-  --property "serverName=${DB_HOST}:portNumber=${DB_PORT}:databaseName=${DB_NAME}:User=${DB_USER}:Password=${DB_PASS}:zeroDateTimeBehavior=CONVERT_TO_NULL" \
+  --property "serverName=${DB_HOST}:portNumber=${DB_PORT}:databaseName=${DB_NAME}:User=${DB_USER}:Password=${DB_PASS}:zeroDateTimeBehavior=CONVERT_TO_NULL:sslMode=REQUIRED" \
   mysql_ecommerce_db_adminPool || echo "pool already exists, continuing"
 
 echo "==> Creating JNDI resource java:app/jdbc/unpopular"
