@@ -35,3 +35,7 @@ nbproject/    NetBeans project files
 The app is deployed as a Docker container running GlassFish with the JDBC
 pool configured from environment variables (`DB_HOST`, `DB_PORT`, `DB_NAME`,
 `DB_USER`, `DB_PASS`). See the deployment configuration for details.
+
+## Live demo
+
+- https://unpopular-zbkn.onrender.com
