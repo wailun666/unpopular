@@ -2,7 +2,7 @@ FROM eclipse-temurin:11-jdk
 
 ENV GLASSFISH_HOME=/opt/glassfish6 \
     PATH=/opt/glassfish6/bin:/opt/glassfish6/glassfish/bin:$PATH \
-    AS_JAVA="-Xms64m -Xmx384m"
+    AS_JAVA="-Xms64m -Xmx256m -XX:MaxMetaspaceSize=128m"
 
 # GlassFish 6.2.5 (Jakarta EE 9.1 — matches the project)
 RUN apt-get update && apt-get install -y --no-install-recommends unzip curl \

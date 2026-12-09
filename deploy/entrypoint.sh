@@ -10,6 +10,10 @@ printf 'AS_ADMIN_PASSWORD=\n' > "$PWFILE"
 echo "==> Starting GlassFish domain1"
 $ASADMIN start-domain
 
+echo "==> Reducing JVM memory for the free-tier container"
+$ASADMIN --passwordfile "$PWFILE" delete-jvm-options "-Xmx512m" > /dev/null 2>&1 || true
+$ASADMIN --passwordfile "$PWFILE" create-jvm-options "-Xmx256m" "-XX:MaxMetaspaceSize=128m" > /dev/null 2>&1 || true
+
 echo "==> Creating JDBC pool from environment"
 # sslMode=REQUIRED encrypts the connection (TiDB Cloud requires TLS) without
 # certificate verification, which needs no truststore setup.
@@ -23,8 +27,9 @@ echo "==> Creating JNDI resource java:app/jdbc/unpopular"
 $ASADMIN --passwordfile "$PWFILE" create-jdbc-resource \
   --connectionpoolid mysql_ecommerce_db_adminPool java:app/jdbc/unpopular || echo "resource already exists, continuing"
 
-echo "==> Deploying unpopular.war"
-$ASADMIN --passwordfile "$PWFILE" deploy --force /tmp/unpopular.war
+echo "==> Deploying unpopular.war at the context root"
+$ASADMIN --passwordfile "$PWFILE" deploy --contextroot / --force /tmp/unpopular.war
 
-echo "==> Ready"
-tail -f "$GLASSFISH_HOME/glassfish/domains/domain1/logs/server.log"
+echo "==> Restarting domain in the foreground (container dies with the server, logs stream to stdout)"
+$ASADMIN stop-domain
+exec $ASADMIN start-domain --verbose
