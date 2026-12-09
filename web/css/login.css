@@ -1,0 +1,260 @@
+
+body {
+    overflow-x: hidden;
+    height: 100%;
+}
+
+div.card {
+    position: relative;
+    display: block;
+    width: 450px;
+    background-color: #fdfcfb;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    margin: auto;
+}
+
+.line {
+    height: 1px;
+    width: 45%;
+    background-color: #E0E0E0;
+    margin-top: 10px;
+}
+
+.text-sm {
+    font-size: 14px !important;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="number"],
+select {
+    padding: 5px 18px 5px 18px;
+    border: 1px solid lightgrey;
+    border-radius: 10px !important;
+    margin-bottom: 2px;
+    margin-top: 2px;
+    width: 100%;
+    box-sizing: border-box;
+    color: #2C3E50;
+    font-size: 14px !important;
+    letter-spacing: 1px !important;
+}
+
+select {
+    appearance: none;
+    padding: 12px 12px 12px 12px;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    margin-left: 0px;
+    margin-right: 8px;
+    height: 1em !important;
+}
+
+input:focus,
+select:focus {
+    -moz-box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    box-shadow: none !important;
+    outline-width: 0;
+}
+
+button:focus {
+    -moz-box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    box-shadow: none !important;
+    outline-width: 0;
+}
+
+.btn {
+    border-radius: 4px;
+    height: 44px;
+    width: 100%;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: all 200ms linear;
+    padding: 0 30px;
+    letter-spacing: 1px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    -ms-flex-pack: center;
+    text-align: center;
+    border: none;
+    background-color: var(--accent-color);
+    color: #fff;
+}
+
+.btn:active,
+.btn:focus {
+    background-color: #fff;
+    color: var(--accent-color);
+    box-shadow: 0 8px 24px 0 rgba(255, 255, 255, .2)
+}
+
+.btn:hover {
+    background-color: #fff;
+    color: var(--accent-color);
+    box-shadow: 0 8px 24px 0 rgba(255, 255, 255, .2)
+}
+
+.profile-pic {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    position: absolute;
+    top: -50px;
+    left: calc(50% - 50px);
+}
+
+.content {
+    color: #000;
+    font-size: 14px;
+}
+
+
+.input-icon {
+    position: relative;
+    margin-right: 15px;
+    font-size: 18px;
+    line-height: 48px;
+    text-align: left;
+    color: #d3b092;
+    transition: all 200ms linear
+}
+
+.form-group input:-ms-input-placeholder {
+    color: #626265;
+    transition: all 200ms linear
+}
+
+.form-group input::-moz-placeholder {
+    color: #626265;
+    transition: all 200ms linear
+}
+
+.form-group input:-moz-placeholder {
+    color: #626265;
+    transition: all 200ms linear
+}
+
+.form-group input::-webkit-input-placeholder {
+    color: #626265;
+    transition: all 200ms linear
+}
+
+.form-group input:focus:-ms-input-placeholder {
+    opacity: 0;
+    transition: all 200ms linear
+}
+
+.form-group input:focus::-moz-placeholder {
+    opacity: 0;
+    transition: all 200ms linear
+}
+
+.form-group input:focus:-moz-placeholder {
+    opacity: 0;
+    transition: all 200ms linear
+}
+
+.form-group input:focus::-webkit-input-placeholder {
+    opacity: 0;
+    transition: all 200ms linear
+}
+
+input::placeholder {
+    font-size: 14px;
+    font-style: italic;
+    font-weight: 400;
+    color: #888; /* Optional if you want a different color */
+}
+
+#username-btn,
+#answer-btn {
+    margin: auto 0px;
+    height: 40px;
+    width: 40%;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: all 200ms linear;
+    padding: 0 10px;
+    letter-spacing: 1px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    -ms-flex-pack: center;
+    text-align: center;
+    border: none;
+    background-color: var(--accent-color);
+    color: #fff;
+    
+    border-top-right-radius: 0.5rem;
+    border-bottom-right-radius: 0.5rem;
+    
+    border-top-left-radius: 0rem;
+    border-bottom-left-radius: 0rem;
+}
+
+#username-field,
+#answer-field {
+    height: 40px;
+    width: 80%;
+    
+    border-top-right-radius: 0rem !important;
+    border-bottom-right-radius: 0rem !important;
+    
+    border-top-left-radius: 0.5rem;
+    border-bottom-left-radius: 0.5rem;
+}
+
+#forgotPassword-card {
+    width: 80%;
+    min-height: 400px;
+}
+
+input:disabled {
+    opacity: 0.7;
+}
+
+.btnDisabled {
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+/* password */
+.password-container {
+    position: relative;
+}
+
+.toggle-icon {
+    color: var(--accent-color);
+    margin-right: 10px;
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 18px;
+    user-select: none;
+}
+
+/* Disable default eye icon in Edge */
+input::-ms-reveal {
+  display: none;
+}
+
+/* Disable default eye icon in Chrome (WebKit) */
+input::-webkit-credentials-auto-fill-button {
+  visibility: hidden;
+  display: none !important;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+}

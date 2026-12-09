@@ -1,0 +1,35 @@
+# NetBeans project build folders
+nbproject/private/
+build/
+
+# dist/ holds build output; keep only the pre-built war used for deployment
+dist/*
+!dist/unpopular.war
+
+
+
+# NetBeans generated files
+nbbuild/
+nbdist/
+.nb-gradle/
+*.bak
+*.orig
+
+# Compiled Java classes
+*.class
+
+# Web server temporary files
+*.log
+*.tmp
+
+# Backup/editor swap files
+*~
+*.swp
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Deployment archives
+*.ear
+*.jar

@@ -1,0 +1,42 @@
+
+
+.container-fluid, .row {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+.dashboard-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+.dashboard-header p {
+    font-size: 1.2rem;
+}
+
+.card {
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    transition: box-shadow 0.2s;
+}
+.card:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+.table {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+}
+.table th {
+    background: #f8fafc;
+    font-weight: 600;
+}
+.table td, .table th {
+    vertical-align: middle;
+}
+
+.table-responsive {
+    border-radius: 12px;
+}

@@ -1,0 +1,201 @@
+
+body {
+    overflow-x: hidden;
+    height: 100%;
+}
+
+div.card {
+    position: relative;
+    display: block;
+    width: 80%;
+    background-color: #fdfcfb;
+    border-radius: 8px;
+    min-height: 400px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    margin: auto;
+}
+
+.line {
+    height: 1px;
+    width: 45%;
+    background-color: white;
+    margin-top: 10px;
+}
+
+.text-sm {
+    font-size: 14px !important;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="number"],
+input[type="date"],
+select {
+    padding: 5px 12px 5px 12px;
+    border: 1px solid lightgrey;
+    border-radius: 10px !important;
+    margin-bottom: 25px;
+    margin-top: 2px;
+    width: 100%;
+    box-sizing: border-box;
+    color: #2C3E50;
+    font-size: 14px !important;
+    letter-spacing: 1px !important;
+}
+
+input[type="text"]:disabled,
+input[type="email"]:disabled,
+input[type="password"]:disabled,
+input[type="tel"]:disabled,
+input[type="number"]:disabled,
+input[type="date"]:disabled,
+select:disabled {
+    background-color: #f0f0f0;
+    color: #000;
+    border-color: #d3d3d3;
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+select {
+    appearance: none;
+    padding: 12px 12px 12px 12px;
+}
+
+input[type="radio"] {
+    margin-left: 0px;
+    margin-right: 8px;
+    height: 1em !important;
+}
+
+input[type="checkbox"] {
+    margin: auto 8px auto 8px !important;
+    height: 1em !important;
+}
+
+input:focus,
+select:focus {
+    -moz-box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    box-shadow: none !important;
+    outline-width: 0;
+}
+
+button:focus {
+    -moz-box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    box-shadow: none !important;
+    outline-width: 0;
+}
+
+.btn {
+    border-radius: 4px;
+    height: 48px;
+    width: 100%;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: all 200ms linear;
+    padding: 0 30px;
+    letter-spacing: 1px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    -ms-flex-pack: center;
+    text-align: center;
+    border: none;
+    background-color: var(--accent-color);
+    color: #fff;
+}
+
+.btn:active,
+.btn:focus {
+    background-color: #fff;
+    color: var(--accent-color);
+    ;
+    box-shadow: 0 8px 24px 0 rgba(255, 255, 255, .2)
+}
+
+.btn:hover {
+    background-color: #fff;
+    color: var(--accent-color);
+    ;
+    box-shadow: 0 8px 24px 0 rgba(255, 255, 255, .2)
+}
+
+.profile-pic {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    position: absolute;
+    top: -50px;
+    left: calc(50% - 50px);
+}
+
+.content {
+    color: #000;
+    font-size: 14px;
+}
+
+/*address list*/
+.address-btn{
+    width: 40px;
+    height: 40px;
+    background-color: #fdfcfb !important;
+    border-color: #deaa88 !important;
+    color: #deaa88 !important;
+    border-radius: 4px !important;
+    margin: 0px !important;
+}
+
+.address-btn:hover{
+    background-color: #deaa88 !important;
+    border-color: #deaa88 !important;
+    color: #fdfcfb !important;
+    border-radius: 4px !important;
+
+}
+
+.address-btn i {
+    font-size:16px;
+}
+
+p.default-address {
+    color: #0a58ca;
+}
+
+a.default-address {
+    opacity: 0.5;
+}
+
+/* password */
+.password-container {
+    position: relative;
+}
+
+.toggle-icon {
+    color: var(--accent-color);
+    margin-right: 10px;
+    margin-top: 5px;
+    position: absolute;
+    right: 10px;
+    cursor: pointer;
+    font-size: 18px;
+    user-select: none;
+}
+
+/* Disable default eye icon in Edge */
+input::-ms-reveal {
+  display: none;
+}
+
+/* Disable default eye icon in Chrome (WebKit) */
+input::-webkit-credentials-auto-fill-button {
+  visibility: hidden;
+  display: none !important;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+}

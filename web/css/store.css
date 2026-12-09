@@ -1,0 +1,154 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/ClientSide/css.css to edit this template
+*/
+/* 
+    Created on : 2025年4月28日, 下午6:14:24
+    Author     : wailu
+*/
+
+        .product-card {
+            border: 1px solid #eee;
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+            cursor: pointer;
+        }
+        .product-card:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .product-image {
+            position: relative;
+            padding-top: 100%;
+            overflow: hidden;
+        }
+        .product-image img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .product-info {
+            padding: 15px;
+        }
+        .product-title {
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: #333;
+            height: 40px;
+            overflow: hidden;
+        }
+        .product-price {
+            font-size: 1.1rem;
+            color: #C5A992;
+            font-weight: bold;
+        }
+        .product-sold {
+            color: #999;
+            font-size: 0.8rem;
+            margin-top: 5px;
+        }
+        .filter-sidebar {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+        .filter-section {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        .filter-section:last-child {
+            border-bottom: none;
+        }
+        .filter-section h5 {
+            margin-bottom: 12px;
+            color: #333;
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #C5A992;
+        }
+        .form-check {
+            margin-bottom: 8px;
+            padding-left: 24px;
+        }
+        .form-check-input {
+            margin-left: -24px;
+            cursor: pointer;
+        }
+        .form-check-input:checked {
+            background-color: #C5A992;
+            border-color: #C5A992;
+        }
+        .form-check-label {
+            cursor: pointer;
+            color: #555;
+            font-size: 0.9rem;
+            line-height: 1.2;
+        }
+        .form-check-label:hover {
+            color: #C5A992;
+        }
+        .form-select-sm {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 8px 12px;
+            font-size: 0.95rem;
+            color: #555;
+        }
+        .form-select-sm:focus {
+            border-color: #C5A992;
+            box-shadow: 0 0 0 0.2rem rgba(197, 169, 146, 0.25);
+        }
+        .pagination {
+            margin-top: 30px;
+            justify-content: center;
+        }
+        .page-link {
+            color: #C5A992;
+        }
+        .page-item.active .page-link {
+            background-color: #C5A992;
+            border-color: #C5A992;
+        }
+        .items-per-page {
+            margin-bottom: 20px;
+        }
+
+        /* Container for products and pagination */
+        .products-container {
+            position: relative;
+            min-height: 800px; /* Fixed minimum height */
+        }
+
+        .products-grid {
+            padding-bottom: 100px; /* Space for pagination */
+        }
+
+        .pagination-wrapper {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px 0;
+        }
+
+        .pagination {
+            margin: 0;
+            justify-content: center;
+        }
+
+        .page-link {
+            color: #C5A992;
+        }
+
+        .page-item.active .page-link {
+            background-color: #C5A992;
+            border-color: #C5A992;
+        }

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app version="5.0" xmlns="https://jakarta.ee/xml/ns/jakartaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_5_0.xsd">
+    <context-param>
+        <param-name>companyName</param-name>
+        <param-value>Unpopular Bookstore</param-value>
+    </context-param>
+    <context-param>
+        <param-name>companyEmail</param-name>
+        <param-value>unpopular@gmail.com</param-value>
+    </context-param>
+    <context-param>
+        <param-name>copyright</param-name>
+        <param-value>&amp;copy; 2025 Unpopular Bookstore. All rights reserved.</param-value>
+    </context-param>
+    <context-param>
+        <param-name>companyContactNumber</param-name>
+        <param-value>011-99988888</param-value>
+    </context-param>
+    <context-param>
+        <param-name>companyFax</param-name>
+        <param-value>(555) 123-4567</param-value>
+    </context-param>
+    <error-page>
+        <error-code>404</error-code>
+        <location>/404.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>500</error-code>
+        <location>/error.jsp</location>
+    </error-page>
+    
+    <error-page>
+        <error-code>400</error-code>
+        <location>/error.jsp</location>
+    </error-page>
+    
+    <session-config>
+        <session-timeout>120</session-timeout> 
+    </session-config>
+    
+</web-app>

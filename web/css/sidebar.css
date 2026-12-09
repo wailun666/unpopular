@@ -1,0 +1,194 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/ClientSide/css.css to edit this template
+*/
+/* 
+    Created on : 2025年4月4日, 下午10:04:42
+    Author     : wailu
+*/
+
+/* Sidebar Styling */
+.sidebar-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 250px;
+  z-index: 1000;
+  background: #f8f9fa; /* fallback background */
+  transition: all 0.3s ease-in-out;
+}
+
+.sidebar-buttons {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 1050; /* Ensure buttons stay on top */
+  transition: all 0.3s ease-in-out;
+}
+
+/* Collapsed sidebar state */
+#sidebar {
+  background: transparent;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 250px;
+  transition: all 0.3s ease;
+  margin-top: 40px;
+  overflow: auto;
+  z-index: 1000;
+}
+
+#sidebar.collapsed {
+  width: 0px;
+  transition: all 0.3s ease-in-out;
+}
+
+#sidebar.collapsed .submenu,
+#sidebar.collapsed .menu-text,
+#sidebar.collapsed span:not(.fa) {
+    display: none;
+    transition: opacity 0.2s ease-in-out;
+}
+
+/* Hide submenus by default */
+#sidebar .nav-pills .submenu,
+#sidebar ul.submenu {
+    display: none;
+    transition: all 0.3s ease-in-out;
+}
+
+/* Content area styles */
+#main-content, .content, #content {
+    transition: all 0.3s ease-in-out;
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    padding: 20px;
+}
+
+#main-content.expanded, .content.expanded, #content.expanded {
+    margin-left: 60px;
+    width: calc(100% - 60px);
+    transition: all 0.3s ease-in-out;
+}
+
+/* Content inner containers */
+.content-inner {
+    transition: all 0.3s ease;
+    max-width: 1400px;
+    margin-top: 20px auto;
+}
+
+/* Media queries for responsiveness */
+@media (max-width: 767px) {
+    /* Mobile layout */
+    #sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+    
+    #sidebar.collapsed {
+        transform: translateX(-100%);
+        width: 0;
+    }
+    
+    #main-content, .content, #content,
+    #main-content.expanded, .content.expanded, #content.expanded {
+        margin-left: 0;
+        width: 100%;
+    }
+}
+
+/* Tablet adjustments */
+@media (min-width: 768px) and (max-width: 991px) {
+    #sidebar {
+        width: 200px;
+    }
+    
+    #main-content, #content {
+        margin-left: 200px;
+        width: calc(100% - 200px);
+    }
+    
+    #main-content.expanded, .content.expanded, #content.expanded {
+        margin-left: 60px;
+        width: calc(100% - 60px);
+    }
+}
+
+/* Responsive table and card adjustments */
+.table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.card {
+    transition: all 0.3s ease;
+}
+
+
+#sidebar .sidebar-buttons {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1100;
+  transition: left 0.3s;
+}
+
+#sidebar.collapsed .sidebar-buttons {
+  left: 10px;
+  position: fixed;
+}
+
+#sidebar:not(.collapsed) .sidebar-buttons {
+  left: 10px;
+  position: absolute;
+}
+
+.sidebar-container.collapsed {
+  width: 0 !important;
+  transition: all 0.3s ease-in-out;
+}
+
+#sidebar .nav-link {
+    color: #726191 !important;
+}
+
+#sidebar .nav-link i {
+  color: #726191  !important;
+}
+
+#sidebar.hide-content > * {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.1s;
+}
+#sidebar > * {
+  transition: opacity 0.1s;
+}
+
+.nav-link:hover, .submenu-toggle.active {
+  background-color: #ede7f6 !important;
+  transition: background 0.2s;
+}
+
+/* Active menu item styles */
+#sidebar .nav-link.active {
+    background-color: #ede7f6 !important;
+    color: #4a148c !important;
+    font-weight: 600;
+}
+
+#sidebar .nav-link.submenu-toggle.active {
+    background-color: #ede7f6 !important;
+    color: #4a148c !important;
+    font-weight: 600;
+}
+
+#sidebar .nav-link:hover {
+    background-color: #f3f0f9 !important;
+}
+

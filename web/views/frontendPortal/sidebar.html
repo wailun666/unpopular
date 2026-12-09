@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script src="https://kit.fontawesome.com/7c7b97241f.js" crossorigin="anonymous"></script>
+
+
+        <style>
+            body {
+                margin: 0;
+            }
+
+            .sidenav {
+                position: absolute;
+                top: 110px;
+                left: 0;
+                width: 260px;
+                height: calc(100% - var(--header-height));
+                transition: top 0.3s ease, height 0.3s ease;
+                z-index: 1;
+            }
+
+            .sidenav p {
+                margin: 5px;
+                margin-left: 10px;
+                font-weight: 700;
+                padding: 0px 20px;
+                font-size: 20px;
+                color: #000;
+                font-family: var(--heading-font);
+            }
+
+            .sidenav i {
+                font-size: 16px;
+                width: 32px;
+                height: 32px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .sidenav hr {
+                margin: 10px;
+                border-width: 2px;
+                color: white;
+                opacity: 1;
+            }
+
+            .sidenav a {
+                padding: 6px 8px 6px 16px;
+                font-size: 16px;
+                color: #000;
+                display: block;
+                cursor: pointer;
+                font-family: var(--secondary-font);
+                text-decoration: none;
+            }
+
+            .sidenav a:hover,
+            .sidenav .active {
+                color: #e9e7dc !important;
+                background: #978270 !important;
+            }
+
+            /* Main content */
+            .main-content {
+                margin-left: 250px;
+                padding: 20px;
+                transition: margin-left 0.3s ease;
+            }
+
+            /* Responsive layout */
+            @media screen and (max-width: 768px) {
+                .sidenav {
+                    transform: translateX(-100%);
+                }
+
+                .sidenav.active {
+                    transform: translateX(0);
+                }
+
+                .main-content {
+                    padding-bottom: 10px;
+                    margin-left: 0px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+
+        <!-- Sidebar -->
+        <div class="sidenav" id="profile-sidenav">
+            <p>Profile</p>
+            <a href="profile" class="item"><i class="fa fa-user px-2"></i>Update Profile</a>
+            <a href="profile?action=resetPassword" class="item"><i class="fa fa-lock px-2"></i>Reset Password</a>
+            <a href="profile?action=resetSecurityAnswer" class="item"><i class="fa fa-shield-halved px-2"></i>Reset Security Answer</a>
+            <a href="profile?action=address" class="item"><i class="fa fa-location-dot px-2"></i>Shipping Address</a>
+            <hr />
+            <p>Order</p>
+            <a href="profile?action=orderHistory" class="item"><i class="fa fa-clock-rotate-left"></i>Order History</a>
+            <hr />
+            <a href="profile?action=logout" class="item" onClick="if (confirm('Are you sure you want to logout?')) {
+                        alert('Logout successful! ');
+                    }"><i class="fa fa-arrow-right-from-bracket px-2"></i>Logout</a>
+        </div>
+
+        <script>
+            // Sidebar toggle function
+            function toggleSidebar() {
+                document.getElementById("profile-sidenav").classList.toggle("active");
+            }
+
+            window.addEventListener("DOMContentLoaded", () => {
+                const items = document.querySelectorAll("#profile-sidenav .item");
+
+                // Get current pathname and query string
+                const currentPath = window.location.pathname;
+                const currentSearch = window.location.search;
+
+                items.forEach(item => {
+                    const itemHref = item.getAttribute("href");
+
+                    // Construct full path to compare: e.g. "profile?action=resetPassword"
+                    const itemURL = new URL(itemHref, window.location.origin);
+                    const itemPath = itemURL.pathname;
+                    const itemSearch = itemURL.search;
+
+                    if (currentPath.endsWith(itemPath) && itemSearch === currentSearch) {
+                        item.classList.add("active");
+                    } else {
+                        item.classList.remove("active");
+                    }
+                });
+            });
+        </script>
+    </body>
+</html>
