@@ -23,12 +23,18 @@ $ASADMIN --passwordfile "$PWFILE" create-jdbc-connection-pool \
   --property "serverName=${DB_HOST}:portNumber=${DB_PORT}:databaseName=${DB_NAME}:User=${DB_USER}:Password=${DB_PASS}:zeroDateTimeBehavior=CONVERT_TO_NULL:sslMode=REQUIRED" \
   mysql_ecommerce_db_adminPool || echo "pool already exists, continuing"
 
-echo "==> Creating JNDI resource java:app/jdbc/unpopular"
+echo "==> Creating JNDI resource jdbc/unpopular (global)"
 $ASADMIN --passwordfile "$PWFILE" create-jdbc-resource \
-  --connectionpoolid mysql_ecommerce_db_adminPool java:app/jdbc/unpopular || echo "resource already exists, continuing"
+  --connectionpoolid mysql_ecommerce_db_adminPool jdbc/unpopular || echo "resource already exists, continuing"
 
-echo "==> Deploying unpopular.war at the context root"
-$ASADMIN --passwordfile "$PWFILE" deploy --contextroot / --force /tmp/unpopular.war
+echo "==> Deploying unpopular.war"
+if ! $ASADMIN --passwordfile "$PWFILE" deploy --force /tmp/unpopular.war; then
+  echo "==> DEPLOY FAILED - last server log lines:"
+  tail -80 "$GLASSFISH_HOME/glassfish/domains/domain1/logs/server.log" || true
+fi
+
+echo "==> Serving the app at the context root"
+$ASADMIN --passwordfile "$PWFILE" set server.http-service.virtual-server.server.default-web-module=unpopular || true
 
 echo "==> Restarting domain in the foreground (container dies with the server, logs stream to stdout)"
 $ASADMIN stop-domain

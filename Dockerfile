@@ -17,11 +17,15 @@ RUN curl -fsSL -o $GLASSFISH_HOME/glassfish/lib/mysql-connector-j-8.0.33.jar \
 
 COPY dist/unpopular.war /tmp/unpopular.war
 
-# Strip the embedded glassfish-resources.xml: the JDBC pool is created at
-# startup from environment variables instead (see deploy/entrypoint.sh)
+# Strip the embedded glassfish-resources.xml and repoint persistence.xml at a
+# GLOBAL JNDI datasource: the JDBC pool is created at startup from environment
+# variables instead (see deploy/entrypoint.sh). App-scoped (java:app) JNDI
+# resources cannot be created via asadmin, so the datasource is registered
+# globally as jdbc/unpopular.
 RUN mkdir -p /tmp/war && cd /tmp/war \
     && jar xf /tmp/unpopular.war \
     && rm -f WEB-INF/glassfish-resources.xml \
+    && sed -i 's|java:app/jdbc/unpopular|jdbc/unpopular|g' WEB-INF/classes/META-INF/persistence.xml \
     && jar cf /tmp/unpopular.war . \
     && rm -rf /tmp/war
 
