@@ -1,21 +1,13 @@
 #!/bin/bash
-# No `set -e`: the container must never crash-loop. Every step is guarded and
-# the script always reaches the final `exec` so GlassFish runs in the
-# foreground and its logs stream to stdout.
+# Single-start sequence: the memory cap is pre-set in domain.xml at build time,
+# so the server boots once, we deploy, and then keep streaming its log.
+# No set -e: the container must never crash-loop.
 ASADMIN="$GLASSFISH_HOME/glassfish/bin/asadmin"
 PWFILE=/tmp/asadmin-pwdfile
 printf 'AS_ADMIN_PASSWORD=\n' > "$PWFILE"
 
-echo "==> Starting GlassFish (initial boot)"
-$ASADMIN start-domain || echo "FAILED: initial start-domain"
-
-echo "==> Capping JVM memory for the free-tier container"
-$ASADMIN --passwordfile "$PWFILE" delete-jvm-options "-Xmx512m" > /dev/null 2>&1 || true
-$ASADMIN --passwordfile "$PWFILE" create-jvm-options "-Xmx256m:-XX:MaxMetaspaceSize=128m" > /dev/null 2>&1 || true
-
-echo "==> Restarting domain with the memory cap applied"
-$ASADMIN stop-domain || true
-$ASADMIN start-domain || echo "FAILED: domain restart"
+echo "==> Starting GlassFish (single boot, memory cap already applied)"
+$ASADMIN start-domain || { echo "FAILED: start-domain"; }
 
 echo "==> Creating JDBC pool from environment (TLS required for TiDB Cloud)"
 $ASADMIN --passwordfile "$PWFILE" create-jdbc-connection-pool \
@@ -23,6 +15,10 @@ $ASADMIN --passwordfile "$PWFILE" create-jdbc-connection-pool \
   --restype javax.sql.DataSource \
   --property "serverName=${DB_HOST}:portNumber=${DB_PORT}:databaseName=${DB_NAME}:User=${DB_USER}:Password=${DB_PASS}:zeroDateTimeBehavior=CONVERT_TO_NULL:sslMode=REQUIRED" \
   mysql_ecommerce_db_adminPool || echo "pool may already exist, continuing"
+
+echo "==> Testing the pool connection to the database"
+$ASADMIN --passwordfile "$PWFILE" ping-connection-pool mysql_ecommerce_db_adminPool \
+  || echo "POOL PING FAILED - deploy will likely fail"
 
 echo "==> Creating JNDI resource jdbc/unpopular"
 $ASADMIN --passwordfile "$PWFILE" create-jdbc-resource \
@@ -37,6 +33,5 @@ fi
 echo "==> Serving the app at the context root"
 $ASADMIN --passwordfile "$PWFILE" set server.http-service.virtual-server.server.default-web-module=unpopular || true
 
-echo "==> Final restart in foreground (logs stream to stdout)"
-$ASADMIN stop-domain || true
-exec $ASADMIN start-domain --verbose
+echo "==> Streaming server log"
+tail -f "$GLASSFISH_HOME/glassfish/domains/domain1/logs/server.log"

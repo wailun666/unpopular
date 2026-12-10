@@ -35,9 +35,10 @@ RUN mkdir -p /tmp/war && cd /tmp/war \
 COPY deploy/entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
 
-# NOTE: the domain is configured at RUNTIME (entrypoint.sh), not build time.
-# GlassFish validates JPA apps by opening a real database connection during
-# deploy, which requires the live credentials that only exist at runtime.
+# Cap the JVM heap BEFORE the first start so the entrypoint never needs a
+# restart (the domain1 template is pre-created in the GlassFish distribution).
+RUN sed -i 's/-Xmx512m/-Xmx256m/g' \
+    $GLASSFISH_HOME/glassfish/domains/domain1/config/domain.xml
 
 EXPOSE 8080
 
