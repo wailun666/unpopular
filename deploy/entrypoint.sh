@@ -1,18 +1,41 @@
 #!/bin/bash
 set -e
 
-DOMAIN_XML="$GLASSFISH_HOME/glassfish/domains/domain1/config/domain.xml"
+ASADMIN="$GLASSFISH_HOME/glassfish/bin/asadmin"
+PWFILE=/tmp/asadmin-pwdfile
+printf 'AS_ADMIN_PASSWORD=\n' > "$PWFILE"
 
-# The domain is pre-configured at image build time (pool, JNDI resource,
-# deployed app). Only the database credentials are injected at runtime.
-echo "==> Applying database credentials to the domain config"
-sed -i \
-  -e "s|__DBHOST__|${DB_HOST}|g" \
-  -e "s|__DBPORT__|${DB_PORT}|g" \
-  -e "s|__DBNAME__|${DB_NAME}|g" \
-  -e "s|__DBUSER__|${DB_USER}|g" \
-  -e "s|__DBPASS__|${DB_PASS}|g" \
-  "$DOMAIN_XML"
+echo "==> Starting GlassFish (initial boot, creates domain)"
+$ASADMIN start-domain
 
-echo "==> Starting pre-configured domain in the foreground"
-exec "$GLASSFISH_HOME/glassfish/bin/asadmin" start-domain --verbose
+echo "==> Capping JVM memory for the free-tier container"
+# jvm-options must be one colon-joined argument; the cap only applies after a
+# domain restart, so restart before deploying.
+$ASADMIN --passwordfile "$PWFILE" delete-jvm-options "-Xmx512m" > /dev/null 2>&1 || true
+$ASADMIN --passwordfile "$PWFILE" create-jvm-options "-Xmx256m:-XX:MaxMetaspaceSize=128m" > /dev/null 2>&1 || true
+$ASADMIN stop-domain
+$ASADMIN start-domain
+
+echo "==> Creating JDBC pool from environment (TLS required for TiDB Cloud)"
+$ASADMIN --passwordfile "$PWFILE" create-jdbc-connection-pool \
+  --datasourceclassname com.mysql.cj.jdbc.MysqlDataSource \
+  --restype javax.sql.DataSource \
+  --property "serverName=${DB_HOST}:portNumber=${DB_PORT}:databaseName=${DB_NAME}:User=${DB_USER}:Password=${DB_PASS}:zeroDateTimeBehavior=CONVERT_TO_NULL:sslMode=REQUIRED" \
+  mysql_ecommerce_db_adminPool || echo "pool already exists, continuing"
+
+echo "==> Creating JNDI resource jdbc/unpopular"
+$ASADMIN --passwordfile "$PWFILE" create-jdbc-resource \
+  --connectionpoolid mysql_ecommerce_db_adminPool jdbc/unpopular || echo "resource already exists, continuing"
+
+echo "==> Deploying unpopular.war"
+if ! $ASADMIN --passwordfile "$PWFILE" deploy --force /tmp/unpopular.war; then
+  echo "==> DEPLOY FAILED - server.log tail:"
+  tail -100 "$GLASSFISH_HOME/glassfish/domains/domain1/logs/server.log" || true
+fi
+
+echo "==> Serving the app at the context root"
+$ASADMIN --passwordfile "$PWFILE" set server.http-service.virtual-server.server.default-web-module=unpopular || true
+
+echo "==> Restarting domain in the foreground (logs stream to stdout)"
+$ASADMIN stop-domain || true
+exec $ASADMIN start-domain --verbose
