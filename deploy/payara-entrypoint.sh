@@ -17,6 +17,6 @@ exec java -Xmx160m -XX:MaxMetaspaceSize=128m -XX:+UseSerialGC \
   -jar /opt/payara-micro.jar \
   --addlibs /opt/mysql-connector.jar \
   --prebootcommandfile /tmp/preboot.asadmin \
-  --deploy /tmp/unpopular.war \
+  --deploy /app/unpopular.war \
   --port "${PORT}" \
   --nohazelcast --nocluster --maxhttpthreads 8
