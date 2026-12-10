@@ -32,6 +32,26 @@ RUN mkdir -p /tmp/war && cd /tmp/war \
 COPY deploy/entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
 
+# Configure the domain AT BUILD TIME (build machines have enough RAM;
+# deploying at runtime crashes the 512MB free-tier container). Database
+# credentials are placeholders that the entrypoint replaces from the
+# environment on startup.
+RUN printf 'AS_ADMIN_PASSWORD=\n' > /tmp/pwdfile \
+    && asadmin start-domain \
+    && (asadmin --passwordfile /tmp/pwdfile delete-jvm-options "-Xmx512m" || true) \
+    && (asadmin --passwordfile /tmp/pwdfile create-jvm-options "-Xmx256m" "-XX:MaxMetaspaceSize=128m" || true) \
+    && asadmin --passwordfile /tmp/pwdfile create-jdbc-connection-pool \
+         --datasourceclassname com.mysql.cj.jdbc.MysqlDataSource \
+         --restype javax.sql.DataSource \
+         --property "serverName=__DBHOST__:portNumber=__DBPORT__:databaseName=__DBNAME__:User=__DBUSER__:Password=__DBPASS__:zeroDateTimeBehavior=CONVERT_TO_NULL:sslMode=REQUIRED" \
+         mysql_ecommerce_db_adminPool \
+    && asadmin --passwordfile /tmp/pwdfile create-jdbc-resource \
+         --connectionpoolid mysql_ecommerce_db_adminPool jdbc/unpopular \
+    && asadmin --passwordfile /tmp/pwdfile deploy --force /tmp/unpopular.war \
+    && asadmin --passwordfile /tmp/pwdfile set server.http-service.virtual-server.server.default-web-module=unpopular \
+    && asadmin stop-domain \
+    && rm /tmp/pwdfile
+
 EXPOSE 8080
 
 ENTRYPOINT ["/entrypoint.sh"]
