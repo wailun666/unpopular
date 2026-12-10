@@ -8,16 +8,18 @@ RUN apt-get update && apt-get install -y --no-install-recommends curl unzip \
     && curl -fsSL -o /opt/payara-micro.jar https://repo1.maven.org/maven2/fish/payara/extras/payara-micro/6.2025.9/payara-micro-6.2025.9.jar \
     && curl -fsSL -o /opt/mysql-connector.jar https://repo1.maven.org/maven2/com/mysql/mysql-connector-j/8.0.33/mysql-connector-j-8.0.33.jar
 
-COPY dist/unpopular.war /tmp/unpopular.war
+# NOTE: the deployment MUST live outside /tmp — container runtimes commonly
+# mount a tmpfs over /tmp, which hides files baked into the image there.
+COPY dist/unpopular.war /app/unpopular.war
 
 # Repoint persistence.xml at the global JNDI datasource; the JDBC pool is
 # created from environment variables at startup (see payara-entrypoint.sh).
-RUN mkdir -p /tmp/war && cd /tmp/war \
-    && jar xf /tmp/unpopular.war \
+RUN mkdir -p /app/war && cd /app/war \
+    && jar xf /app/unpopular.war \
     && rm -f WEB-INF/glassfish-resources.xml \
     && sed -i 's|java:app/jdbc/unpopular|jdbc/unpopular|g' WEB-INF/classes/META-INF/persistence.xml \
-    && jar cf /tmp/unpopular.war . \
-    && rm -rf /tmp/war
+    && jar cf /app/unpopular.war . \
+    && cd /app && rm -rf /app/war
 
 COPY deploy/payara-entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
