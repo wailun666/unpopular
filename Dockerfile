@@ -22,10 +22,14 @@ COPY dist/unpopular.war /tmp/unpopular.war
 # variables instead (see deploy/entrypoint.sh). App-scoped (java:app) JNDI
 # resources cannot be created via asadmin, so the datasource is registered
 # globally as jdbc/unpopular.
+# eclipselink.deploy-on-startup=false stops EclipseLink from opening a DB
+# connection while the image is built (the pool holds placeholders then);
+# the EntityManagerFactory initialises lazily on first use at runtime.
 RUN mkdir -p /tmp/war && cd /tmp/war \
     && jar xf /tmp/unpopular.war \
     && rm -f WEB-INF/glassfish-resources.xml \
     && sed -i 's|java:app/jdbc/unpopular|jdbc/unpopular|g' WEB-INF/classes/META-INF/persistence.xml \
+    && sed -i 's|<properties/>|<properties><property name="eclipselink.deploy-on-startup" value="false"/></properties>|' WEB-INF/classes/META-INF/persistence.xml \
     && jar cf /tmp/unpopular.war . \
     && rm -rf /tmp/war
 
