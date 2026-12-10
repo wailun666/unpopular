@@ -38,4 +38,4 @@ pool configured from environment variables (`DB_HOST`, `DB_PORT`, `DB_NAME`,
 
 ## Live demo
 
-- https://unpopular-zbkn.onrender.com
+- https://unpopular-zbkn.onrender.com/unpopular/
