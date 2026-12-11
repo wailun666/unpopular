@@ -18,21 +18,23 @@ EOF
 JPID=""
 
 start_payara() {
-  java -Xmx160m -XX:MaxMetaspaceSize=128m -XX:+UseSerialGC \
-    -XX:TieredStopAtLevel=1 -Xss512k \
+  # Tight memory budget: the free tier has 512MB and the platform OOM-kills
+  # the container if RSS spikes, so keep heap/metaspace/code-cache small.
+  java -Xmx128m -XX:MaxMetaspaceSize=96m -XX:ReservedCodeCacheSize=32m \
+    -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Xss512k \
     -jar /opt/payara-micro.jar \
     --addlibs /opt/mysql-connector.jar \
     --prebootcommandfile /tmp/preboot.asadmin \
     --deploy /app/unpopular.war \
     --port "${PORT}" \
-    --nohazelcast --nocluster --maxhttpthreads 8 &
+    --nohazelcast --nocluster --maxhttpthreads 5 &
   JPID=$!
 }
 
 wait_for_app() {
-  # Up to ~150s: Payara boots in ~35s, but deploys can be slower when the
+  # Up to ~240s: Payara boots in ~35s, but deploys can be slower when the
   # database is waking from scale-to-zero.
-  for i in $(seq 1 50); do
+  for i in $(seq 1 80); do
     sleep 3
     code=$(curl -s -o /dev/null -w "%{http_code}" -L --max-time 5 \
       "http://127.0.0.1:${PORT}/unpopular/" 2>/dev/null)
