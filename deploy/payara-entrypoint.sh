@@ -18,9 +18,8 @@ EOF
 JPID=""
 
 start_payara() {
-  # Tight memory budget: the free tier has 512MB and the platform OOM-kills
-  # the container if RSS spikes, so keep heap/metaspace/code-cache small.
-  java -Xmx128m -XX:MaxMetaspaceSize=96m -XX:ReservedCodeCacheSize=32m \
+  # Memory budget tuned for the free 512MB tier (validated to render JSPs).
+  java -Xmx160m -XX:MaxMetaspaceSize=128m \
     -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Xss512k \
     -jar /opt/payara-micro.jar \
     --addlibs /opt/mysql-connector.jar \
